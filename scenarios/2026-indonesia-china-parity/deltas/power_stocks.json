@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "scenario": "2026-indonesia-china-parity",
+    "layer": "premise_deltas",
+    "reference_actor": "china",
+    "notes": "Indonesia after column matches China stocks; geo_scores remain geography-true; readiness haircut on teleported Indonesia."
+  },
+  "reference_actor": "china",
+  "geo_scores": {
+    "china": 88,
+    "indonesia_before": 72,
+    "indonesia_after": 78,
+    "united_states": 90
+  },
+  "readiness": {
+    "china": 1.0,
+    "indonesia_before": 1.0,
+    "indonesia_after": 0.75,
+    "united_states": 1.0
+  },
+  "actors": {
+    "china": {
+      "label": "China (unchanged)",
+      "metrics": {
+        "gdp_nominal_usd_tn": 18.0,
+        "gdp_ppp_usd_tn": 35.0,
+        "population_m": 1410,
+        "working_age_m": 980,
+        "manufacturing_index": 100,
+        "shipbuilding_index": 100,
+        "rd_index": 100,
+        "active_personnel_k": 2000,
+        "major_surface_combatants": 90,
+        "attack_submarines": 60,
+        "ssbn": 12,
+        "combat_aircraft": 3000,
+        "nuclear_warheads": 500,
+        "defense_budget_usd_bn": 300
+      }
+    },
+    "indonesia_before": {
+      "label": "Indonesia (baseline)",
+      "metrics": {
+        "gdp_nominal_usd_tn": 1.4,
+        "gdp_ppp_usd_tn": 4.4,
+        "population_m": 280,
+        "working_age_m": 185,
+        "manufacturing_index": 12,
+        "shipbuilding_index": 8,
+        "rd_index": 6,
+        "active_personnel_k": 400,
+        "major_surface_combatants": 12,
+        "attack_submarines": 4,
+        "ssbn": 0,
+        "combat_aircraft": 110,
+        "nuclear_warheads": 0,
+        "defense_budget_usd_bn": 10
+      }
+    },
+    "indonesia_after": {
+      "label": "Indonesia (China-parity stocks)",
+      "metrics": {
+        "gdp_nominal_usd_tn": 18.0,
+        "gdp_ppp_usd_tn": 35.0,
+        "population_m": 1410,
+        "working_age_m": 980,
+        "manufacturing_index": 100,
+        "shipbuilding_index": 100,
+        "rd_index": 100,
+        "active_personnel_k": 2000,
+        "major_surface_combatants": 90,
+        "attack_submarines": 60,
+        "ssbn": 12,
+        "combat_aircraft": 3000,
+        "nuclear_warheads": 500,
+        "defense_budget_usd_bn": 300
+      }
+    },
+    "united_states": {
+      "label": "United States",
+      "metrics": {
+        "gdp_nominal_usd_tn": 28.0,
+        "gdp_ppp_usd_tn": 28.0,
+        "population_m": 340,
+        "working_age_m": 210,
+        "manufacturing_index": 55,
+        "shipbuilding_index": 40,
+        "rd_index": 100,
+        "active_personnel_k": 1350,
+        "major_surface_combatants": 120,
+        "attack_submarines": 50,
+        "ssbn": 14,
+        "combat_aircraft": 2700,
+        "nuclear_warheads": 3700,
+        "defense_budget_usd_bn": 850
+      }
+    }
+  }
+}

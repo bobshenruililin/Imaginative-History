@@ -1,0 +1,73 @@
+{
+  "actors": {
+    "china": {
+      "label": "China (unchanged)",
+      "domains": {
+        "econ": 100.0,
+        "ind": 100.0,
+        "mil_conv": 100.0,
+        "mil_strat": 100.0,
+        "demo": 100.0,
+        "tech": 100.0,
+        "geo": 88.0
+      },
+      "readiness": 1.0,
+      "composite": 99.04,
+      "band": "peer_to_reference"
+    },
+    "indonesia_before": {
+      "label": "Indonesia (baseline)",
+      "domains": {
+        "econ": 12.57,
+        "ind": 10.4,
+        "mil_conv": 12.4,
+        "mil_strat": 0.0,
+        "demo": 18.88,
+        "tech": 6.0,
+        "geo": 72.0
+      },
+      "readiness": 1.0,
+      "composite": 15.37,
+      "band": "limited"
+    },
+    "indonesia_after": {
+      "label": "Indonesia (China-parity stocks)",
+      "domains": {
+        "econ": 100.0,
+        "ind": 100.0,
+        "mil_conv": 100.0,
+        "mil_strat": 100.0,
+        "demo": 100.0,
+        "tech": 100.0,
+        "geo": 78.0
+      },
+      "readiness": 0.75,
+      "composite": 90.24,
+      "band": "peer_to_reference"
+    },
+    "united_states": {
+      "label": "United States",
+      "domains": {
+        "econ": 80.0,
+        "ind": 49.0,
+        "mil_conv": 83.29,
+        "mil_strat": 100.0,
+        "demo": 21.43,
+        "tech": 100.0,
+        "geo": 90.0
+      },
+      "readiness": 1.0,
+      "composite": 74.42,
+      "band": "near_peer"
+    }
+  },
+  "weights": {
+    "econ": 0.22,
+    "ind": 0.18,
+    "mil_conv": 0.2,
+    "mil_strat": 0.12,
+    "demo": 0.1,
+    "tech": 0.1,
+    "geo": 0.08
+  }
+}
