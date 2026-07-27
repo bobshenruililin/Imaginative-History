@@ -4,7 +4,16 @@ Instructions for AI agents (and humans) working in this repository.
 
 ## Mission
 
-Produce **publishable counterfactual dossiers**: crisp premise, auditable numbers, conflicting great-power memos, an implication matrix, and a ready-to-film narrative spine.
+Produce **publishable counterfactual dossiers**: crisp premise, auditable numbers, conflicting great-power perspectives, and implications — delivered first as a **singular readable report**.
+
+## Primary deliverable (read this first)
+
+Every scenario’s reader-facing output is:
+
+1. **`REPORT.md`** — one narrative report (executive summary → implications)
+2. **`report.pdf`** (optional but preferred) — LaTeX build with figures
+
+Supporting folders (`deltas/`, `figures/`, `stakeholders/`, `calculations/`) are **audit trails**, not the reading path. Do not force readers to open eight memos to understand the scenario.
 
 ## Truth layers (never collapse these)
 
@@ -18,13 +27,13 @@ If a sentence could be true in our world *or* only in the scenario, label which.
 
 ## Workflow for a scenario
 
-1. **Lock the premise** — Write `SCENARIO.md` + `assumptions.md` before stakeholder work.
+1. **Lock the premise** — Write `SCENARIO.md` + `assumptions.md` (short stubs OK if fully restated in the report).
 2. **Encode deltas** — Quantitative before/after in JSON/CSV under `deltas/`.
-3. **Calculate** — Run `tools/power_index.py` and scenario `calculations/` scripts; commit outputs.
-4. **Seal the brief** — Stakeholders receive the same premise + deltas + rules; no secret side-lore.
-5. **Roundtable** — Parallel national memos using `_templates/stakeholder-memo.md` and persona cards in `_shared/stakeholders/`.
-6. **Synthesize** — Strength assessment, regional balance, foreign-policy matrix in `analysis/`.
-7. **Derive content** — Scripts and shorts in `content/` pull *from* analysis only.
+3. **Calculate & figure** — Scripts under `calculations/`; PNGs under `figures/`.
+4. **Stakeholder work** — Optional raw memos under `stakeholders/`; **fold conclusions into `REPORT.md`**.
+5. **Write `REPORT.md`** — Singular readable synthesis (this is the product).
+6. **Build `report.pdf`** — Compile `report.tex` with embedded figures.
+7. **Content briefs** — Only after the report exists; scripts pull from the report.
 
 ## Stakeholder subagent protocol
 

@@ -7,3 +7,12 @@ venv/
 .DS_Store
 *.egg-info/
 .pytest_cache/
+
+# LaTeX build debris (keep *.pdf / *.tex)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

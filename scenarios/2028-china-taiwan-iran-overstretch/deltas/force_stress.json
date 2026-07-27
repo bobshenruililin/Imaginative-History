@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "scenario": "2028-china-taiwan-iran-overstretch",
+    "layer": "premise_deltas",
+    "as_of": "2028-D-Day",
+    "notes": "Illustrative lab force-commitment and munitions stress indices (0-100). Not classified OOB."
+  },
+  "theaters": {
+    "iran_gulf": {
+      "label": "Iran / Gulf",
+      "status_at_dday": "active_high_intensity",
+      "weeks_active_before_dday": 8,
+      "us_carrier_strike_groups_committed": 1.0,
+      "us_attention_share": 0.45,
+      "precision_munition_burn_index": 72,
+      "interceptor_burn_index": 80,
+      "tanker_isr_stress_index": 75,
+      "energy_shock_index": 65
+    },
+    "taiwan_westpac": {
+      "label": "Taiwan / WestPac",
+      "status_at_dday": "opens",
+      "pla_campaign_intensity": 95,
+      "taiwan_defense_index": 62,
+      "us_carrier_strike_groups_immediately_available": 0.5,
+      "us_attention_share_contested": 0.55,
+      "us_attention_share_available_day0": 0.40,
+      "allied_decision_friction_index": 70
+    }
+  },
+  "us_dual_theater": {
+    "label": "United States (dual commitment)",
+    "max_simultaneous_high_intensity_theaters": 1.3,
+    "effective_capacity_if_iran_quiet": 1.0,
+    "effective_capacity_with_iran_active": 0.55,
+    "indo_pacific_surge_delay_days": 21,
+    "munitions_reconstitution_months": 9,
+    "political_bandwidth_stress": 88
+  },
+  "comparative_cases": {
+    "taiwan_only_2028": {
+      "label": "Counterfactual: Taiwan only (Iran quiet)",
+      "us_westpac_commitment_index_d7": 85,
+      "intervention_credibility_index": 80,
+      "time_to_meaningful_aid_days": 7
+    },
+    "dual_theater_2028": {
+      "label": "This scenario: Iran active + Taiwan opens",
+      "us_westpac_commitment_index_d7": 45,
+      "intervention_credibility_index": 52,
+      "time_to_meaningful_aid_days": 21
+    }
+  },
+  "campaign_pathways": {
+    "mainline_contested_landing": {
+      "prob_weight_illustrative": 0.40,
+      "taiwan_outcome_90d": "partial_PLA_lodgement_or_bloody_stalemate",
+      "us_direct_war_china": "limited_to_escalating"
+    },
+    "blockade_plus_coerce": {
+      "prob_weight_illustrative": 0.30,
+      "taiwan_outcome_90d": "severe_strangulation_political_crisis",
+      "us_direct_war_china": "gray_to_limited"
+    },
+    "failed_assault_attrition": {
+      "prob_weight_illustrative": 0.20,
+      "taiwan_outcome_90d": "PLA_repulsed_at_high_cost_blockade_continues",
+      "us_direct_war_china": "support_without_full_war_or_limited"
+    },
+    "rapid_fait_accompli": {
+      "prob_weight_illustrative": 0.10,
+      "taiwan_outcome_90d": "PLA_controls_key_nodes",
+      "us_direct_war_china": "too_late_or_nuclear_brink"
+    }
+  }
+}
