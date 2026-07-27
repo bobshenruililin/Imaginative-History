@@ -53,10 +53,10 @@ See [`_templates/scenario/`](_templates/scenario/) to start a new dossier.
 
 ```bash
 # Score a scenario deltas file against the shared power index
-python tools/power_index.py scenarios/2026-indonesia-china-parity/deltas/power_stocks.json
+python3 tools/power_index.py scenarios/2026-indonesia-china-parity/deltas/power_stocks.json
 
 # Regenerate charts for the flagship scenario
-python scenarios/2026-indonesia-china-parity/calculations/run_analysis.py
+python3 scenarios/2026-indonesia-china-parity/calculations/run_analysis.py
 ```
 
 ## Adding a new scenario
