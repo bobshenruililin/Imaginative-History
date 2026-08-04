@@ -42,7 +42,7 @@ const PEOPLE: Person[] = (() => {
         spawn: y + i / n + rnd() * 0.1,
         lane: rnd(),
         dwell: 3.1 + rnd() * 1.9,
-        exitRung: r < 0.3 ? 1 : r < 0.56 ? 2 : r < 0.79 ? 3 : 4,
+        exitRung: Math.max(pipeline ? 0 : 2, r < 0.3 ? 1 : r < 0.56 ? 2 : r < 0.79 ? 3 : 4),
         entryRung: pipeline ? 0 : 2,
       })
     }
