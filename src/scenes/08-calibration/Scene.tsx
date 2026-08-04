@@ -6,6 +6,7 @@ import { mulberry32 } from '@/lib/rng'
 import { FJORD, INK, rgba } from '@/lib/color'
 import { clamp, lerp } from '@/lib/math'
 import { evidence } from '@/data/evidence'
+import { MathTex } from '@/chrome/MathTex'
 
 /* ------------------------------------------------------------------ model */
 
@@ -418,6 +419,13 @@ export default function Scene() {
       <div className="layer-type" style={{ position: 'absolute', left: RX, top: 172, width: 788 }}>
         <div className="serif" style={{ fontSize: 44, lineHeight: 1.08 }}>
           Calibration debt
+        </div>
+        <div style={{ marginTop: 10 }}>
+          <MathTex
+            display
+            tex={String.raw`\mathrm{Debt}=\mathbb{E}\![\,C-A\,]_{\text{aided}}\qquad\text{ideal: }C=A`}
+            style={{ fontSize: 26, color: rgba(INK, 0.82) }}
+          />
         </div>
         <div style={{ marginTop: 12, fontSize: 21, lineHeight: 1.42, opacity: 0.66 }}>
           The risk is not that assistance makes you less accurate. It is that it makes you

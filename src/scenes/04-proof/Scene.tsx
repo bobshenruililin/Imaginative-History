@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import gsap from 'gsap'
 import { FJORD, INK, rgba } from '@/lib/color'
 import { mulberry32 } from '@/lib/rng'
+import { MathTex } from '@/chrome/MathTex'
 
 const PANEL = { w: 680, h: 640 }
 const PAD = 34
@@ -315,18 +316,32 @@ export default function Scene() {
           style={{
             position: 'absolute',
             left: LEFT_X,
-            top: 94,
+            top: 88,
             width: 1480,
-            fontSize: 20,
-            lineHeight: 1.45,
-            color: rgba(INK, 0.6),
           }}
         >
-          Napoleon’s theorem — erect an equilateral triangle on each side of any triangle; the three
-          centres form an equilateral triangle. Same figure, twice. Same result.
+          <div
+            style={{
+              fontSize: 15,
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
+              color: rgba(INK, 0.5),
+              marginBottom: 10,
+            }}
+          >
+            Napoleon’s theorem · 拿破仑定理
+          </div>
+          <MathTex
+            display
+            tex={String.raw`\triangle ABC \;\xrightarrow{\;\;\text{equilateral on each side}\;\;}\; \triangle N_a N_b N_c \;\text{ is equilateral}`}
+            style={{ fontSize: 28, color: rgba(INK, 0.88) }}
+          />
+          <div style={{ marginTop: 8, fontSize: 18, color: rgba(INK, 0.55) }}>
+            Same figure, twice. Same result. The difference is how the proof was found.
+          </div>
         </div>
 
-        <div style={{ position: 'absolute', left: LEFT_X, top: 168, width: PANEL.w }}>
+        <div style={{ position: 'absolute', left: LEFT_X, top: 188, width: PANEL.w }}>
           <span style={{ fontSize: 15, letterSpacing: '0.16em', textTransform: 'uppercase' }}>
             machine · search
           </span>{' '}
@@ -334,7 +349,7 @@ export default function Scene() {
             搜索
           </span>
         </div>
-        <div style={{ position: 'absolute', left: RIGHT_X, top: 168, width: PANEL.w }}>
+        <div style={{ position: 'absolute', left: RIGHT_X, top: 188, width: PANEL.w }}>
           <span style={{ fontSize: 15, letterSpacing: '0.16em', textTransform: 'uppercase' }}>
             human · taste
           </span>{' '}
@@ -346,7 +361,7 @@ export default function Scene() {
 
       <div
         className="pf-panel"
-        style={{ position: 'absolute', left: LEFT_X, top: 200, width: PANEL.w, height: PANEL.h }}
+        style={{ position: 'absolute', left: LEFT_X, top: 220, width: PANEL.w, height: PANEL.h }}
       >
         <svg
           viewBox={`0 0 ${PANEL.w} ${PANEL.h}`}
@@ -366,7 +381,7 @@ export default function Scene() {
 
       <div
         className="pf-panel"
-        style={{ position: 'absolute', left: RIGHT_X, top: 200, width: PANEL.w, height: PANEL.h }}
+        style={{ position: 'absolute', left: RIGHT_X, top: 220, width: PANEL.w, height: PANEL.h }}
       >
         <svg
           viewBox={`0 0 ${PANEL.w} ${PANEL.h}`}
@@ -400,21 +415,21 @@ export default function Scene() {
       <div className="layer layer-type">
         <div
           className="tabular"
-          style={{ position: 'absolute', left: LEFT_X, top: 856, fontSize: 20, color: rgba(INK, 0.72) }}
+          style={{ position: 'absolute', left: LEFT_X, top: 868, fontSize: 20, color: rgba(INK, 0.72) }}
         >
           <span ref={machineCountRef}>0</span>
           <span style={{ fontSize: 15, color: rgba(INK, 0.52) }}> strokes · 1.5 s · linear · no hesitation</span>
         </div>
         <div
           className="tabular"
-          style={{ position: 'absolute', left: RIGHT_X, top: 856, fontSize: 20, color: rgba(INK, 0.72) }}
+          style={{ position: 'absolute', left: RIGHT_X, top: 868, fontSize: 20, color: rgba(INK, 0.72) }}
         >
           <span ref={humanCountRef}>0</span>
           <span style={{ fontSize: 15, color: rgba(INK, 0.52) }}> strokes · 8.9 s · two erased · three remain</span>
         </div>
 
-        <div className="pf-caption" style={{ position: 'absolute', left: LEFT_X, top: 898, width: 1560 }}>
-          <div className="serif" style={{ fontSize: 32, lineHeight: 1.22 }}>
+        <div className="pf-caption" style={{ position: 'absolute', left: LEFT_X, top: 908, width: 1560 }}>
+          <div className="serif" style={{ fontSize: 30, lineHeight: 1.22 }}>
             The machine found it by search. The human found it by taste — and the search is where
             taste is trained.
           </div>

@@ -273,3 +273,14 @@ body.cursor-visible * {
   letter-spacing: 0.08em;
   margin: 0 4px;
 }
+
+.katex {
+  font-size: 1em;
+  color: inherit;
+}
+
+.katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

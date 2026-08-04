@@ -6,6 +6,7 @@ import { mulberry32 } from '@/lib/rng'
 import { FJORD, GOLD, INK, rgba } from '@/lib/color'
 import { clamp, lerp, smoothstep } from '@/lib/math'
 import { evidence } from '@/data/evidence'
+import { MathTex } from '@/chrome/MathTex'
 
 /* ------------------------------------------------------------------ model */
 
@@ -380,6 +381,13 @@ export default function Scene() {
         <div style={{ marginTop: 10, fontSize: 21, opacity: 0.62, maxWidth: 720 }}>
           One hairline per year, {Y0}–{Y1}. Horizontal distance is not time — it is the
           adaptation interval each year left behind.
+        </div>
+        <div style={{ marginTop: 14 }}>
+          <MathTex
+            display
+            tex={String.raw`r(y)=2^{(y-1950)/22}\,(1+1.6\,\sigma_{2010\to2024}(y))\qquad \Delta(y)=\dfrac{1}{r(y)}`}
+            style={{ fontSize: 22, color: rgba(INK, 0.78) }}
+          />
         </div>
       </div>
 
