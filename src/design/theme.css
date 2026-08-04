@@ -228,3 +228,48 @@ body.cursor-visible * {
   font-size: 12px;
   letter-spacing: 0.08em;
 }
+
+.intro-nudge {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: color-mix(in oklab, var(--bone) 92%, transparent);
+  pointer-events: none;
+  transition: opacity 1.1s ease;
+}
+
+.intro-nudge.gone {
+  opacity: 0;
+}
+
+.intro-nudge .card {
+  text-align: center;
+  max-width: 720px;
+  padding: 48px;
+}
+
+.intro-nudge h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 400;
+  font-size: 56px;
+  margin: 0 0 16px;
+}
+
+.intro-nudge p {
+  font-size: 18px;
+  line-height: 1.5;
+  color: color-mix(in oklab, var(--ink) 70%, transparent);
+  margin: 0 0 28px;
+}
+
+.intro-nudge kbd {
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  padding: 4px 10px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  margin: 0 4px;
+}

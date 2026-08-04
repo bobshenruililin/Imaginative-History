@@ -3,6 +3,7 @@ import { useStageScale } from '@/engine/Keyboard'
 import { useDirector } from '@/engine/types'
 import { Calibration } from '@/chrome/Calibration'
 import { Progress } from '@/chrome/Progress'
+import { IntroNudge } from '@/chrome/IntroNudge'
 
 export function Stage({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -25,6 +26,7 @@ export function Stage({ children }: { children: ReactNode }) {
         <div className="hint">
           {meta.holdHint ?? 'Hold Space to unplug · Tap Space / → to advance · F fullscreen · 0 calibrate'}
         </div>
+        <IntroNudge />
         {calibration && <Calibration />}
       </div>
     </div>
