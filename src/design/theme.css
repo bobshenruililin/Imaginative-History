@@ -1,0 +1,230 @@
+@property --u {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  --bone: #ede8df;
+  --ink: #171c19;
+  --fjord: #1f3a44;
+  --pine: #22352d;
+  --mist: #d8dedc;
+  --cinnabar: #9b3d30;
+  --gold: #c6a15b;
+  --u: 0;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c0e0d;
+  color: var(--ink);
+  font-family: 'IBM Plex Sans', 'Noto Sans SC', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  cursor: none;
+}
+
+body.cursor-visible,
+body.cursor-visible * {
+  cursor: default;
+}
+
+.stage-shell {
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0c0e0d;
+}
+
+.stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  background: var(--bone);
+  color: var(--ink);
+  overflow: hidden;
+  transform-origin: center center;
+  box-shadow: 0 0 0 1px rgba(23, 28, 25, 0.08);
+}
+
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--fjord) calc(var(--u) * 6%), transparent);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+  z-index: 50;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.layer-field,
+.layer-glow {
+  pointer-events: none;
+}
+
+.layer-structure {
+  pointer-events: none;
+  overflow: visible;
+}
+
+.layer-type {
+  pointer-events: none;
+  z-index: 20;
+}
+
+.serif {
+  font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+.sc {
+  font-family: 'Noto Sans SC', 'IBM Plex Sans', sans-serif;
+  font-weight: 300;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.chrome {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.hint {
+  position: absolute;
+  left: 64px;
+  bottom: 40px;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--ink) 55%, transparent);
+  z-index: 40;
+}
+
+.progress {
+  position: absolute;
+  right: 64px;
+  bottom: 44px;
+  display: flex;
+  gap: 8px;
+  z-index: 40;
+}
+
+.progress span {
+  width: 18px;
+  height: 2px;
+  background: color-mix(in oklab, var(--ink) 18%, transparent);
+}
+
+.progress span.on {
+  background: var(--ink);
+}
+
+.progress span.done {
+  background: color-mix(in oklab, var(--ink) 45%, transparent);
+}
+
+.act-mark {
+  position: absolute;
+  top: 40px;
+  left: 64px;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--ink) 50%, transparent);
+  z-index: 40;
+}
+
+.venue {
+  position: absolute;
+  top: 40px;
+  right: 64px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--ink) 45%, transparent);
+  z-index: 40;
+  text-align: right;
+}
+
+.calibration {
+  position: absolute;
+  inset: 0;
+  background: var(--bone);
+  z-index: 100;
+  padding: 80px 96px;
+}
+
+.calibration h1 {
+  font-family: 'Source Serif 4', serif;
+  font-weight: 400;
+  font-size: 48px;
+  margin: 0 0 32px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 24px 0 40px;
+}
+
+.cal-swatch {
+  height: 72px;
+  border: 1.5px solid var(--ink);
+}
+
+.cal-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.cal-lines i {
+  display: block;
+  height: 1.5px;
+  background: var(--ink);
+}
+
+.cal-type {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1.5px solid var(--cinnabar);
+  color: var(--cinnabar);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}

@@ -1,0 +1,32 @@
+import { useRef, type ReactNode } from 'react'
+import { useStageScale } from '@/engine/Keyboard'
+import { useDirector } from '@/engine/types'
+import { Calibration } from '@/chrome/Calibration'
+import { Progress } from '@/chrome/Progress'
+
+export function Stage({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useStageScale(ref)
+  const { meta, calibration } = useDirector()
+
+  return (
+    <div className="stage-shell">
+      <div className="stage" ref={ref}>
+        <div className="act-mark">
+          Act {String(meta.act).padStart(2, '0')} · {meta.title}
+        </div>
+        <div className="venue">
+          NEWDAY · Nansen Academy
+          <br />
+          <span className="sc">东西方对话</span>
+        </div>
+        {children}
+        <Progress />
+        <div className="hint">
+          {meta.holdHint ?? 'Hold Space to unplug · Tap Space / → to advance · F fullscreen · 0 calibrate'}
+        </div>
+        {calibration && <Calibration />}
+      </div>
+    </div>
+  )
+}
