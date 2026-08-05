@@ -352,10 +352,10 @@ export default function Scene() {
   useEffect(() => {
     const a = anim.current
     const tl = gsap.timeline()
-    tl.to(a, { reveal: 1, duration: 0.9, ease: 'power2.out' }, 0).to(
+    tl.to(a, { reveal: 1, duration: 0.35, ease: 'power2.out' }, 0).to(
       a,
-      { settle: 1, duration: 2.4, ease: 'power3.out' },
-      0.5,
+      { settle: 1, duration: 0.9, ease: 'power2.out' },
+      0.1,
     )
     return () => {
       tl.kill()
