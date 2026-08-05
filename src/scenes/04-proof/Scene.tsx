@@ -295,7 +295,6 @@ function Certificate() {
   )
 }
 
-const AG = evidence.find((e) => e.id === 'alphageometry')
 const IMO25 = evidence.find((e) => e.id === 'imo2025')
 const IMO26 = evidence.find((e) => e.id === 'imo2026')
 
@@ -405,9 +404,6 @@ export default function Scene() {
           <div className="serif" style={{ fontSize: 28, lineHeight: 1.25, color: rgba(INK, 0.88) }}>
             Erect an equilateral triangle on each side of △ABC. The three new centers form another
             equilateral — △NₐN_bN_c.
-          </div>
-          <div style={{ marginTop: 8, fontSize: 18, color: rgba(INK, 0.55) }}>
-            Same figure, twice. Same result. The difference is how the proof was found.
           </div>
         </div>
 
@@ -542,15 +538,14 @@ export default function Scene() {
           style={{
             position: 'absolute',
             left: LEFT_X,
-            top: 990,
+            top: 966,
             width: 1520,
             fontSize: 13,
             letterSpacing: '0.02em',
             color: rgba(INK, 0.42),
           }}
         >
-          {AG?.claim} {IMO25?.claim} {IMO26?.claim}{' '}
-          {IMO26?.caveat}
+          {IMO25?.claim} {IMO26?.claim}
         </div>
       </div>
     </div>

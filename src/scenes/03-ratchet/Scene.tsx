@@ -117,10 +117,10 @@ export default function Scene() {
         duration: 48,
         ease: `steps(${STEPS})`,
       })
-      gsap.from('.rat-wheel', { autoAlpha: 0, duration: 1.3, ease: 'power2.out' })
-      gsap.from('.rat-bundle', { autoAlpha: 0, duration: 1.3, delay: 0.35, ease: 'power2.out' })
-      gsap.from('.rat-ledger', { autoAlpha: 0, x: -14, duration: 1.1, delay: 0.9, ease: 'power2.out' })
-      gsap.from('.rat-caption', { autoAlpha: 0, y: 14, duration: 1.2, delay: 1.6, ease: 'power2.out' })
+      gsap.from('.rat-wheel', { autoAlpha: 0, duration: 0.5, ease: 'power2.out' })
+      gsap.from('.rat-bundle', { autoAlpha: 0, duration: 0.5, delay: 0.12, ease: 'power2.out' })
+      gsap.from('.rat-ledger', { autoAlpha: 0, x: -14, duration: 0.5, delay: 0.24, ease: 'power2.out' })
+      gsap.from('.rat-caption', { autoAlpha: 0, y: 14, duration: 0.5, delay: 0.4, ease: 'power2.out' })
     }, rootRef)
     return () => ctx.revert()
   }, [])
@@ -380,14 +380,10 @@ export default function Scene() {
 
         <div
           className="rat-caption"
-          style={{ position: 'absolute', left: 96, top: 868, width: 1360 }}
+          style={{ position: 'absolute', left: 96, top: 918, width: 1380 }}
         >
           <div className="serif" style={{ fontSize: 30, lineHeight: 1.22 }}>
             The calculator analogy is correct — and not reassuring. Judgment has no external ratchet.
-          </div>
-          <div style={{ marginTop: 6, fontSize: 17, color: rgba(INK, 0.6) }}>
-            Every earlier ratchet grabbed a layer below judgment: arithmetic, recall, drafting,
-            retrieval. Losing those muscles cost nothing, because the ratchet held them for us.
           </div>
         </div>
 
@@ -395,7 +391,7 @@ export default function Scene() {
           style={{
             position: 'absolute',
             left: 1512,
-            top: 868,
+            top: 918,
             width: 320,
             fontSize: 15,
             lineHeight: 1.5,
@@ -403,8 +399,8 @@ export default function Scene() {
             opacity: 'calc(0.25 + var(--u) * 0.75)',
           }}
         >
-          Unplugged, the wheel does not move back. Nothing is lost — that is the point. The fibres
-          are all you have, and they are thinner than when we started.
+          Unplugged, the wheel does not move back. The fibres are all you have — thinner than when
+          we started.
         </div>
       </div>
     </div>

@@ -333,10 +333,10 @@ export default function Scene() {
   useEffect(() => {
     const a = anim.current
     const tl = gsap.timeline()
-    tl.to(a, { reveal: 1, duration: 1.2, ease: 'power2.out' }).to(
+    tl.to(a, { reveal: 1, duration: 0.4, ease: 'power2.out' }).to(
       a,
-      { compress: 1, duration: 3.4, ease: 'power4.in' },
-      0.5,
+      { compress: 1, duration: 0.85, ease: 'power2.inOut' },
+      0.18,
     )
     return () => {
       tl.kill()
@@ -380,8 +380,8 @@ export default function Scene() {
           Time, drawn as the space it leaves you
         </div>
         <div style={{ marginTop: 10, fontSize: 21, opacity: 0.62, maxWidth: 720 }}>
-          One hairline per year, {Y0}–{Y1}. Horizontal distance is not time — it is the
-          adaptation interval each year left behind.
+          One hairline per year, {Y0}–{Y1}. Distance is not time — it is the adaptation interval
+          each year left behind.
         </div>
         <div style={{ marginTop: 12, fontSize: 14, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.45 }}>
           Methodology (illustrative rate)
@@ -433,12 +433,7 @@ export default function Scene() {
         }}
       >
         <div>
-          {compute?.claim} {cost?.claim}
-        </div>
-        <div style={{ marginTop: 6 }}>
-          Spacing model: secular doubling ≈ 22 years × frontier-model pace phased in
-          2010–2024; the vertical scale is labelled and no “human-level” line is drawn.
-          Sources: {compute?.source}; {cost?.source}.
+          {compute?.claim} {cost?.claim} Sources: {compute?.source}; {cost?.source}.
         </div>
       </div>
     </div>

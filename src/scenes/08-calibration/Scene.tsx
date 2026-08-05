@@ -92,6 +92,11 @@ const py = (v: number) => lerp(AY0, AY1, (v - V0) / (V1 - V0))
 const RX = 1010
 const BAR_SCALE = 340 / 0.25
 
+/** legend sits under the plot's x-axis so it cannot collide with the copy column */
+const LEG_Y = 976
+const LEG_X = AX0
+const LEG_X2 = AX0 + 260
+
 /** mean aided confidence per accuracy bin — residual above the diagonal */
 const BINS = (() => {
   const edges: { v: number; a: number; c: number; count: number; w: number }[] = []
@@ -301,25 +306,25 @@ function paint(g: CanvasRenderingContext2D, u: number, a: Anim) {
     )
   }
 
-  /* --- legend ----------------------------------------------------------- */
+  /* --- legend — under the plot, clear of the copy column ---------------- */
   g.fillStyle = rgba(INK, 0.8 * rev)
-  g.fillRect(RX, 404, 3.4, 3.4)
-  g.fillRect(RX + 9, 399, 3.4, 3.4)
-  g.fillRect(RX + 4, 411, 3.4, 3.4)
-  text(g, 'unaided · 300 calls', RX + 34, 411, 'left', rgba(INK, 0.75 * rev), 19)
+  g.fillRect(LEG_X, LEG_Y - 7, 3.4, 3.4)
+  g.fillRect(LEG_X + 9, LEG_Y - 12, 3.4, 3.4)
+  g.fillRect(LEG_X + 4, LEG_Y, 3.4, 3.4)
+  text(g, 'unaided · 300 calls', LEG_X + 30, LEG_Y, 'left', rgba(INK, 0.75 * rev), 19)
   g.strokeStyle = rgba(FJORD, 0.9 * rev)
   g.lineWidth = 1.6
   g.beginPath()
   for (const d of [
-    [0, 6],
-    [9, 0],
-    [4, 12],
+    [0, -12],
+    [9, -18],
+    [4, -6],
   ]) {
-    g.moveTo(RX + d[0] - 2.6, 452 + d[1] + 2.6)
-    g.lineTo(RX + d[0] + 2.6, 452 + d[1] - 2.6)
+    g.moveTo(LEG_X2 + d[0] - 2.6, LEG_Y + d[1] + 2.6 + 6)
+    g.lineTo(LEG_X2 + d[0] + 2.6, LEG_Y + d[1] - 2.6 + 6)
   }
   g.stroke()
-  text(g, 'aided · 300 calls', RX + 34, 459, 'left', rgba(INK, 0.75 * rev), 19)
+  text(g, 'aided · 300 calls', LEG_X2 + 30, LEG_Y, 'left', rgba(INK, 0.75 * rev), 19)
 
   /* --- means, and what the unplug costs -------------------------------- */
   const accNow = lerp(M.aidedA, M.aidedA2, u)
@@ -464,11 +469,10 @@ export default function Scene() {
           <span style={{ fontSize: 22, opacity: 0.55 }}> pp</span>
         </div>
         <div style={{ marginTop: 6, fontSize: 16, opacity: 0.5 }}>
-          positive-part only · stems on the scatter are the terms · hold Space to shrink D
+          positive-part only · the stems on the scatter are the terms
         </div>
         <div style={{ marginTop: 14, fontSize: 20, lineHeight: 1.42, opacity: 0.66 }}>
-          Overconfidence counts; underconfidence does not cancel it. Your error rate held; your
-          willingness to verify collapsed.
+          Your error rate held. Your willingness to verify collapsed.
         </div>
         <div
           ref={noteRef}
@@ -492,14 +496,13 @@ export default function Scene() {
         }}
       >
         <div>
-          {bcg?.claim} — {bcg?.source}. The jagged frontier: capability boundaries are
-          invisible from inside the task, so trust does not fall where competence does.
+          {bcg?.claim} — {bcg?.source}.
         </div>
         <div style={{ marginTop: 8 }}>
           Parameterised model, not measured data: {POINTS.length} seeded points; aided
           confidence +{Math.round(LIFT * 100)}pp by construction;{' '}
-          {Math.round(OFF_FRONTIER * 100)}% of aided calls off-frontier at −
-          {Math.round(PENALTY * 100)}pp accuracy, +{Math.round(ASSIST * 100)}pp inside it.
+          {Math.round(OFF_FRONTIER * 100)}% off-frontier at −{Math.round(PENALTY * 100)}pp
+          accuracy, +{Math.round(ASSIST * 100)}pp inside it.
         </div>
       </div>
     </div>

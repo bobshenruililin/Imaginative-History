@@ -354,11 +354,11 @@ export default function Scene() {
 
   useEffect(() => {
     const a = anim.current
-    const tl = gsap.timeline({ repeat: -1, repeatDelay: 2.6 })
-    tl.to(a, { reveal: 1, duration: 1, ease: 'power2.out' }, 0).to(
+    const tl = gsap.timeline({ repeat: -1, repeatDelay: 2 })
+    tl.to(a, { reveal: 1, duration: 0.4, ease: 'power2.out' }, 0).to(
       a,
-      { year: YEAR_B, duration: 17, ease: 'none' },
-      0.4,
+      { year: YEAR_B, duration: 9.5, ease: 'none' },
+      0.15,
     )
     return () => {
       tl.kill()
@@ -420,8 +420,7 @@ export default function Scene() {
           The fluency trap
         </div>
         <div style={{ marginTop: 10, fontSize: 21, opacity: 0.62 }}>
-          200 documents. Unaided the rhythms vary wildly — some ugly, several brilliant.
-          Aided, the variance collapses onto one median.
+          200 documents. Unaided, the rhythms vary wildly. Aided, they collapse onto one median.
         </div>
       </div>
 
@@ -445,15 +444,14 @@ export default function Scene() {
         style={{
           position: 'absolute',
           left: 122,
-          top: 938,
+          top: 952,
           width: 740,
           fontSize: 15,
           lineHeight: 1.45,
           opacity: 0.5,
         }}
       >
-        {canaries?.claim} — {canaries?.source}. Pipeline model: five entrants a year until{' '}
-        {ABSORB}, then three hired straight above the dissolved rungs.
+        {canaries?.claim} — {canaries?.source}.
       </div>
     </div>
   )
