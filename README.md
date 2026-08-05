@@ -13,11 +13,19 @@ https://bobshenruililin.github.io/Imaginative-History/
 
 Already wired: [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) builds with `VITE_BASE=/Imaginative-History/` and deploys on push to `main` or this branch.
 
-**One-time repo setting** (required once):
+**One-time repo setting** (required once — CI cannot enable this for you):
 
 1. GitHub → **Settings → Pages**
 2. **Source:** GitHub Actions
-3. Push (or re-run the workflow) — site appears at the URL above
+3. Push (or Actions → “Deploy GitHub Pages” → Run workflow) — site appears at the URL above
+
+Verify the production base path locally:
+
+```bash
+npm run pages && npx vite preview --base /Imaginative-History/
+```
+
+Then open `http://localhost:4173/Imaginative-History/`
 
 ## Present locally
 
@@ -45,25 +53,25 @@ Open Chrome. Press **F** for fullscreen.
 | `R` | Rehearse (Act 2) |
 | `n` | Next phase (Act 7) |
 
-Design frame is **1920×1080**, letterboxed and scaled.
+Design frame is **1920×1080**, letterboxed and scaled. Fonts are self-hosted (no Google CDN).
 
 ## Acts
 
 1. The Subtraction — output ≠ capability  
 2. The Interval — rock beneath snow  
 3. Ratchet & Muscle — judgment has no external ratchet  
-4. The Proof That Walks — Napoleon’s theorem (KaTeX + geometry)  
+4. The Proof That Walks — Napoleon’s theorem + vector certificate \(v=R_{60^\circ}u\)  
 5. Compression Chamber — exponential interval model \(r(y), \Delta(y)\)  
 6. The Ladder — apprenticeship + fluency trap  
 7. Unrehearsed — live experiment  
-8. Calibration Debt — \(\mathrm{Debt}=\mathbb{E}[C-A]\)  
+8. Calibration Debt — \(D=\sum w_b[\bar C_b-\bar A_b]_+\)  
 9. Anastomosis — reticulum vs neuropil / 虚实  
 10. Build Trace — this deck submits to its own test  
 11. Keep the Seam — load test, three words, pact, Nansen 1887  
 
 ## Stack
 
-Vite · React · TypeScript · GSAP · KaTeX · Canvas/SVG
+Vite · React · TypeScript · GSAP · KaTeX · Canvas/SVG · @fontsource
 
 ## Research
 

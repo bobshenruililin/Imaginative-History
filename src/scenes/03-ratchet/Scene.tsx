@@ -380,12 +380,12 @@ export default function Scene() {
 
         <div
           className="rat-caption"
-          style={{ position: 'absolute', left: 96, top: 930, width: 1400 }}
+          style={{ position: 'absolute', left: 96, top: 868, width: 1360 }}
         >
-          <div className="serif" style={{ fontSize: 34, lineHeight: 1.22 }}>
+          <div className="serif" style={{ fontSize: 30, lineHeight: 1.22 }}>
             The calculator analogy is correct — and not reassuring. Judgment has no external ratchet.
           </div>
-          <div style={{ marginTop: 8, fontSize: 18, color: rgba(INK, 0.6) }}>
+          <div style={{ marginTop: 6, fontSize: 17, color: rgba(INK, 0.6) }}>
             Every earlier ratchet grabbed a layer below judgment: arithmetic, recall, drafting,
             retrieval. Losing those muscles cost nothing, because the ratchet held them for us.
           </div>
@@ -395,7 +395,7 @@ export default function Scene() {
           style={{
             position: 'absolute',
             left: 1512,
-            top: 930,
+            top: 868,
             width: 320,
             fontSize: 15,
             lineHeight: 1.5,

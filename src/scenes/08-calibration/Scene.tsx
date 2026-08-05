@@ -92,9 +92,9 @@ const py = (v: number) => lerp(AY0, AY1, (v - V0) / (V1 - V0))
 const RX = 1010
 const BAR_SCALE = 340 / 0.25
 
-/** mean aided confidence per accuracy bin — the upper edge of the debt region */
+/** mean aided confidence per accuracy bin — residual above the diagonal */
 const BINS = (() => {
-  const edges: { v: number; c: number }[] = []
+  const edges: { v: number; a: number; c: number; count: number; w: number }[] = []
   const lo0 = 0.45
   const hi0 = 0.85
   const n = 10
@@ -103,11 +103,27 @@ const BINS = (() => {
     const hi = lo + (hi0 - lo0) / n
     const inBin = AIDED.filter((p) => p.a >= lo && p.a < hi)
     if (inBin.length >= 10) {
-      edges.push({ v: (lo + hi) / 2, c: mean(inBin.map((p) => p.c)) })
+      const a = mean(inBin.map((p) => p.a))
+      const c = mean(inBin.map((p) => p.c))
+      edges.push({ v: (lo + hi) / 2, a, c, count: inBin.length, w: inBin.length })
     }
   }
-  return edges
+  const wSum = edges.reduce((s, b) => s + b.w, 0) || 1
+  return edges.map((b) => ({ ...b, w: b.w / wSum }))
 })()
+
+/** Positive-part calibration debt — overconfidence only; underconfidence does not cancel. */
+function debtD(u: number) {
+  let d = 0
+  for (const b of BINS) {
+    // as u→1, confidence collapses toward accuracy (a2≈a base); residual shrinks
+    const cNow = lerp(b.c, b.a, u)
+    d += b.w * Math.max(0, cNow - b.a)
+  }
+  return d
+}
+
+const D0 = debtD(0)
 
 /* ------------------------------------------------------------------ paint */
 
@@ -130,11 +146,11 @@ function text(
 function debtPath(g: CanvasRenderingContext2D) {
   g.beginPath()
   BINS.forEach((b, i) => {
-    if (i === 0) g.moveTo(px(b.v), py(b.c))
-    else g.lineTo(px(b.v), py(b.c))
+    if (i === 0) g.moveTo(px(b.a), py(b.c))
+    else g.lineTo(px(b.a), py(b.c))
   })
   for (let i = BINS.length - 1; i >= 0; i--) {
-    g.lineTo(px(BINS[i].v), py(BINS[i].v))
+    g.lineTo(px(BINS[i].a), py(BINS[i].a))
   }
   g.closePath()
 }
@@ -189,13 +205,13 @@ function paint(g: CanvasRenderingContext2D, u: number, a: Anim) {
     17,
   )
 
-  /* --- calibration debt region ----------------------------------------- */
-  const debtAlpha = (1 - u) * rev
+  /* --- calibration debt region + positive-part residuals --------------- */
+  const debtAlpha = (1 - u * 0.15) * rev
   if (BINS.length > 1 && debtAlpha > 0.02) {
     g.save()
     debtPath(g)
     g.clip()
-    g.strokeStyle = rgba(FJORD, 0.3 * debtAlpha)
+    g.strokeStyle = rgba(FJORD, 0.28 * debtAlpha * (1 - u))
     g.lineWidth = 1.5
     g.beginPath()
     for (let x = AX0 - 760; x < AX1 + 40; x += 12) {
@@ -205,9 +221,27 @@ function paint(g: CanvasRenderingContext2D, u: number, a: Anim) {
     g.stroke()
     g.restore()
     debtPath(g)
-    g.strokeStyle = rgba(FJORD, 0.75 * debtAlpha)
+    g.strokeStyle = rgba(FJORD, 0.7 * debtAlpha * (1 - u))
     g.lineWidth = 1.7
     g.stroke()
+
+    // residuals [C̄ − Ā]₊ as vertical stems — the equation made visible
+    for (const b of BINS) {
+      const cNow = lerp(b.c, b.a, u)
+      const excess = Math.max(0, cNow - b.a)
+      if (excess < 0.004) continue
+      const x = px(b.a)
+      g.strokeStyle = rgba(FJORD, 0.85 * debtAlpha)
+      g.lineWidth = 2
+      g.beginPath()
+      g.moveTo(x, py(b.a))
+      g.lineTo(x, py(cNow))
+      g.stroke()
+      g.fillStyle = rgba(FJORD, 0.9 * debtAlpha)
+      g.beginPath()
+      g.arc(x, py(cNow), 3.2, 0, Math.PI * 2)
+      g.fill()
+    }
   }
 
   /* --- the cohorts ------------------------------------------------------ */
@@ -235,12 +269,12 @@ function paint(g: CanvasRenderingContext2D, u: number, a: Anim) {
   g.stroke()
 
   /* --- the label inside the debt ---------------------------------------- */
-  if (BINS.length > 1 && debtAlpha > 0.05) {
+  if (BINS.length > 1 && debtAlpha * (1 - u) > 0.05) {
     const mid = BINS[Math.floor(BINS.length * 0.62)]
-    const anchorX = px(mid.v)
-    const anchorY = (py(mid.c) + py(mid.v)) / 2
+    const anchorX = px(mid.a)
+    const anchorY = (py(mid.c) + py(mid.a)) / 2
     const elbowY = py(0.47)
-    g.strokeStyle = rgba(INK, 0.4 * debtAlpha)
+    g.strokeStyle = rgba(INK, 0.4 * debtAlpha * (1 - u))
     g.lineWidth = 1.5
     g.beginPath()
     g.moveTo(anchorX, anchorY)
@@ -253,26 +287,17 @@ function paint(g: CanvasRenderingContext2D, u: number, a: Anim) {
       px(0.99),
       elbowY - 14,
       'right',
-      rgba(INK, 0.85 * debtAlpha),
+      rgba(INK, 0.85 * debtAlpha * (1 - u)),
       22,
     )
     text(
       g,
-      'same accuracy · higher certainty',
+      'residuals = [C̄ − Ā]₊ per bin',
       px(0.99),
       elbowY + 26,
       'right',
-      rgba(INK, 0.6 * debtAlpha),
+      rgba(INK, 0.6 * debtAlpha * (1 - u)),
       17,
-    )
-    text(
-      g,
-      'shaded: mean aided confidence above y = x',
-      px(0.99),
-      elbowY + 50,
-      'right',
-      rgba(INK, 0.45 * debtAlpha),
-      15,
     )
   }
 
@@ -378,6 +403,7 @@ export default function Scene() {
   const { ref, ctx } = useStageCanvas()
   const anim = useRef<Anim>({ reveal: 0, settle: 0 })
   const noteRef = useRef<HTMLDivElement>(null)
+  const debtRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     const a = anim.current
@@ -404,10 +430,16 @@ export default function Scene() {
     }
   }, [])
 
-  useUnplugFrame((u) => {
-    const g = ctx.current
-    if (g) paint(g, u, anim.current)
-  })
+  useUnplugFrame(
+    (u) => {
+      const g = ctx.current
+      if (g) paint(g, u, anim.current)
+      if (debtRef.current) {
+        debtRef.current.textContent = (debtD(u) * 100).toFixed(1)
+      }
+    },
+    () => anim.current.reveal + anim.current.settle * 10,
+  )
 
   return (
     <div className="layer" style={{ position: 'absolute', inset: 0 }}>
@@ -423,14 +455,20 @@ export default function Scene() {
         <div style={{ marginTop: 10 }}>
           <MathTex
             display
-            tex={String.raw`\mathrm{Debt}=\mathbb{E}\![\,C-A\,]_{\text{aided}}\qquad\text{ideal: }C=A`}
-            style={{ fontSize: 26, color: rgba(INK, 0.82) }}
+            tex={String.raw`D=\sum_b w_b\,[\bar C_b-\bar A_b]_+\qquad [x]_+=\max(0,x)`}
+            style={{ fontSize: 24, color: rgba(INK, 0.82) }}
           />
         </div>
-        <div style={{ marginTop: 12, fontSize: 21, lineHeight: 1.42, opacity: 0.66 }}>
-          The risk is not that assistance makes you less accurate. It is that it makes you
-          more certain at the same accuracy — which retires the checking that used to catch
-          the errors. Your error rate held; your willingness to verify collapsed.
+        <div className="tabular" style={{ marginTop: 14, fontSize: 42, letterSpacing: '-0.02em' }}>
+          D = <span ref={debtRef}>{(D0 * 100).toFixed(1)}</span>
+          <span style={{ fontSize: 22, opacity: 0.55 }}> pp</span>
+        </div>
+        <div style={{ marginTop: 6, fontSize: 16, opacity: 0.5 }}>
+          positive-part only · stems on the scatter are the terms · hold Space to shrink D
+        </div>
+        <div style={{ marginTop: 14, fontSize: 20, lineHeight: 1.42, opacity: 0.66 }}>
+          Overconfidence counts; underconfidence does not cancel it. Your error rate held; your
+          willingness to verify collapsed.
         </div>
         <div
           ref={noteRef}

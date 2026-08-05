@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { FJORD, INK, rgba } from '@/lib/color'
 import { mulberry32 } from '@/lib/rng'
 import { MathTex } from '@/chrome/MathTex'
+import { evidence } from '@/data/evidence'
 
 const PANEL = { w: 680, h: 640 }
 const PAD = 34
@@ -238,6 +239,66 @@ function Frame() {
   )
 }
 
+/** Invariant certificate: two center-vectors from Na; rotate one 60° to match the other. */
+function Certificate() {
+  const [ab, bc, ca] = FIG.sides as [
+    ReturnType<typeof erect>,
+    ReturnType<typeof erect>,
+    ReturnType<typeof erect>,
+  ]
+  const Na = ab.center
+  const Nb = bc.center
+  const Nc = ca.center
+  const u = sub(Nb, Na)
+  const v = sub(Nc, Na)
+  const cross = u.x * v.y - u.y * v.x
+  const sign = cross >= 0 ? 1 : -1
+  const Lu = Math.hypot(u.x, u.y) || 1
+  // inset origin
+  const ox = 118
+  const oy = 520
+  const scale = 0.55
+  const U = { x: ox + u.x * scale, y: oy + u.y * scale }
+  const V = { x: ox + v.x * scale, y: oy + v.y * scale }
+  const arcR = Lu * scale * 0.42
+  const a0 = Math.atan2(u.y, u.x)
+  const a1 = a0 + sign * (Math.PI / 3)
+  const arc = `M${(ox + Math.cos(a0) * arcR).toFixed(1)} ${(oy + Math.sin(a0) * arcR).toFixed(1)}A${arcR.toFixed(1)} ${arcR.toFixed(1)} 0 0 ${sign > 0 ? 1 : 0} ${(ox + Math.cos(a1) * arcR).toFixed(1)} ${(oy + Math.sin(a1) * arcR).toFixed(1)}`
+
+  return (
+    <g className="pf-cert" opacity={0}>
+      <circle cx={Na.x} cy={Na.y} r={5} fill={rgba(INK, 0.9)} />
+      <circle cx={Nb.x} cy={Nb.y} r={5} fill={rgba(INK, 0.9)} />
+      <circle cx={Nc.x} cy={Nc.y} r={5} fill={rgba(INK, 0.9)} />
+      <text x={Na.x + 10} y={Na.y - 10} fontSize={16} fill={rgba(INK, 0.75)} fontFamily="IBM Plex Sans, sans-serif">
+        Nₐ
+      </text>
+      <text x={Nb.x + 10} y={Nb.y - 10} fontSize={16} fill={rgba(INK, 0.75)} fontFamily="IBM Plex Sans, sans-serif">
+        N_b
+      </text>
+      <text x={Nc.x + 10} y={Nc.y - 10} fontSize={16} fill={rgba(INK, 0.75)} fontFamily="IBM Plex Sans, sans-serif">
+        N_c
+      </text>
+      {/* translated vectors in the proof inset */}
+      <g stroke={rgba(INK, 0.85)} strokeWidth={2} fill="none" strokeLinecap="round">
+        <line className="pf-cert-u" x1={ox} y1={oy} x2={U.x} y2={U.y} pathLength={1} strokeDasharray={1} strokeDashoffset={1} />
+        <line className="pf-cert-v" x1={ox} y1={oy} x2={V.x} y2={V.y} pathLength={1} strokeDasharray={1} strokeDashoffset={1} />
+        <path className="pf-cert-arc" d={arc} pathLength={1} strokeDasharray={1} strokeDashoffset={1} stroke={rgba(FJORD, 0.9)} strokeWidth={1.8} />
+      </g>
+      <text x={ox - 8} y={oy + 22} fontSize={14} fill={rgba(INK, 0.55)} fontFamily="IBM Plex Sans, sans-serif">
+        u = NₐN_b
+      </text>
+      <text x={V.x + 8} y={V.y} fontSize={14} fill={rgba(INK, 0.55)} fontFamily="IBM Plex Sans, sans-serif">
+        v = NₐN_c
+      </text>
+    </g>
+  )
+}
+
+const AG = evidence.find((e) => e.id === 'alphageometry')
+const IMO25 = evidence.find((e) => e.id === 'imo2025')
+const IMO26 = evidence.find((e) => e.id === 'imo2026')
+
 export default function Scene() {
   const rootRef = useRef<HTMLDivElement>(null)
   const machineCountRef = useRef<HTMLSpanElement>(null)
@@ -253,6 +314,9 @@ export default function Scene() {
       const master = gsap.timeline({ repeat: -1, repeatDelay: 6 })
 
       master.set(['.pf-m', '.pf-given', '.pf-h'], { strokeDashoffset: 1 })
+      master.set('.pf-cert', { autoAlpha: 0 })
+      master.set(['.pf-cert-u', '.pf-cert-v', '.pf-cert-arc'], { strokeDashoffset: 1 })
+      master.set('.pf-cert-eq', { autoAlpha: 0 })
       master.call(() => {
         if (humanCountRef.current) humanCountRef.current.textContent = '0'
       })
@@ -303,6 +367,13 @@ export default function Scene() {
       master.to('.pf-h5', { strokeDashoffset: 0, duration: 1.4, ease: 'power2.out' }, 7.6)
       master.call(drawn(6), undefined, 7.6)
 
+      // certificate: appear after the human finishes — the reason, not the search
+      master.to('.pf-cert', { autoAlpha: 1, duration: 0.5, ease: 'power2.out' }, 9.2)
+      master.to('.pf-cert-u', { strokeDashoffset: 0, duration: 0.55, ease: 'power2.out' }, 9.35)
+      master.to('.pf-cert-v', { strokeDashoffset: 0, duration: 0.55, ease: 'power2.out' }, 9.55)
+      master.to('.pf-cert-arc', { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 10.1)
+      master.to('.pf-cert-eq', { autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, 10.7)
+
       gsap.from('.pf-panel', { autoAlpha: 0, duration: 1.2, ease: 'power2.out' })
       gsap.from('.pf-caption', { autoAlpha: 0, y: 14, duration: 1.2, delay: 1.4, ease: 'power2.out' })
     }, rootRef)
@@ -331,17 +402,16 @@ export default function Scene() {
           >
             Napoleon’s theorem · 拿破仑定理
           </div>
-          <MathTex
-            display
-            tex={String.raw`\triangle ABC \;\xrightarrow{\;\;\text{equilateral on each side}\;\;}\; \triangle N_a N_b N_c \;\text{ is equilateral}`}
-            style={{ fontSize: 28, color: rgba(INK, 0.88) }}
-          />
+          <div className="serif" style={{ fontSize: 28, lineHeight: 1.25, color: rgba(INK, 0.88) }}>
+            Erect an equilateral triangle on each side of △ABC. The three new centers form another
+            equilateral — △NₐN_bN_c.
+          </div>
           <div style={{ marginTop: 8, fontSize: 18, color: rgba(INK, 0.55) }}>
             Same figure, twice. Same result. The difference is how the proof was found.
           </div>
         </div>
 
-        <div style={{ position: 'absolute', left: LEFT_X, top: 188, width: PANEL.w }}>
+        <div style={{ position: 'absolute', left: LEFT_X, top: 208, width: PANEL.w }}>
           <span style={{ fontSize: 15, letterSpacing: '0.16em', textTransform: 'uppercase' }}>
             machine · search
           </span>{' '}
@@ -349,7 +419,7 @@ export default function Scene() {
             搜索
           </span>
         </div>
-        <div style={{ position: 'absolute', left: RIGHT_X, top: 188, width: PANEL.w }}>
+        <div style={{ position: 'absolute', left: RIGHT_X, top: 208, width: PANEL.w }}>
           <span style={{ fontSize: 15, letterSpacing: '0.16em', textTransform: 'uppercase' }}>
             human · taste
           </span>{' '}
@@ -361,7 +431,7 @@ export default function Scene() {
 
       <div
         className="pf-panel"
-        style={{ position: 'absolute', left: LEFT_X, top: 220, width: PANEL.w, height: PANEL.h }}
+        style={{ position: 'absolute', left: LEFT_X, top: 236, width: PANEL.w, height: PANEL.h }}
       >
         <svg
           viewBox={`0 0 ${PANEL.w} ${PANEL.h}`}
@@ -381,7 +451,7 @@ export default function Scene() {
 
       <div
         className="pf-panel"
-        style={{ position: 'absolute', left: RIGHT_X, top: 220, width: PANEL.w, height: PANEL.h }}
+        style={{ position: 'absolute', left: RIGHT_X, top: 236, width: PANEL.w, height: PANEL.h }}
       >
         <svg
           viewBox={`0 0 ${PANEL.w} ${PANEL.h}`}
@@ -409,32 +479,46 @@ export default function Scene() {
               strokeDashoffset={1}
             />
           ))}
+          <Certificate />
         </svg>
+        <div
+          className="pf-cert-eq"
+          style={{
+            position: 'absolute',
+            left: 24,
+            bottom: 28,
+            opacity: 0,
+            pointerEvents: 'none',
+          }}
+        >
+          <MathTex
+            display
+            tex={String.raw`u=\overrightarrow{N_a N_b},\quad v=\overrightarrow{N_a N_c},\quad v=R_{60^\circ}\,u`}
+            style={{ fontSize: 20, color: rgba(INK, 0.88) }}
+          />
+        </div>
       </div>
 
       <div className="layer layer-type">
         <div
           className="tabular"
-          style={{ position: 'absolute', left: LEFT_X, top: 868, fontSize: 20, color: rgba(INK, 0.72) }}
+          style={{ position: 'absolute', left: LEFT_X, top: 888, fontSize: 20, color: rgba(INK, 0.72) }}
         >
           <span ref={machineCountRef}>0</span>
           <span style={{ fontSize: 15, color: rgba(INK, 0.52) }}> strokes · 1.5 s · linear · no hesitation</span>
         </div>
         <div
           className="tabular"
-          style={{ position: 'absolute', left: RIGHT_X, top: 868, fontSize: 20, color: rgba(INK, 0.72) }}
+          style={{ position: 'absolute', left: RIGHT_X, top: 888, fontSize: 20, color: rgba(INK, 0.72) }}
         >
           <span ref={humanCountRef}>0</span>
-          <span style={{ fontSize: 15, color: rgba(INK, 0.52) }}> strokes · 8.9 s · two erased · three remain</span>
+          <span style={{ fontSize: 15, color: rgba(INK, 0.52) }}> strokes · then a certificate · not a search</span>
         </div>
 
-        <div className="pf-caption" style={{ position: 'absolute', left: LEFT_X, top: 908, width: 1560 }}>
-          <div className="serif" style={{ fontSize: 30, lineHeight: 1.22 }}>
+        <div className="pf-caption" style={{ position: 'absolute', left: LEFT_X, top: 922, width: 1560 }}>
+          <div className="serif" style={{ fontSize: 28, lineHeight: 1.22 }}>
             The machine found it by search. The human found it by taste — and the search is where
             taste is trained.
-          </div>
-          <div style={{ marginTop: 6, fontSize: 18, color: rgba(INK, 0.62) }}>
-            The three lines are the ones you can explain to a board.
           </div>
         </div>
 
@@ -442,7 +526,7 @@ export default function Scene() {
           style={{
             position: 'absolute',
             left: LEFT_X + 64,
-            top: 486,
+            top: 500,
             width: PANEL.w - 128,
             fontSize: 21,
             lineHeight: 1.4,
@@ -450,8 +534,8 @@ export default function Scene() {
             opacity: 'calc(var(--u))',
           }}
         >
-          Unplugged: the machine’s 45 strokes are gone. The three lines on the right still
-          constitute an explanation.
+          Unplugged: the machine’s 45 strokes are gone. The vector certificate on the right still
+          constitutes an explanation.
         </div>
 
         <div
@@ -465,8 +549,8 @@ export default function Scene() {
             color: rgba(INK, 0.42),
           }}
         >
-          AlphaGeometry: 25/30 IMO-level geometry problems (Trinh et al., Nature 625, 2024); Gemini
-          Deep Think 35/42 at IMO 2025 — a benchmark ladder, not a student’s medal.
+          {AG?.claim} {IMO25?.claim} {IMO26?.claim}{' '}
+          {IMO26?.caveat}
         </div>
       </div>
     </div>

@@ -77,8 +77,9 @@ const CAREER_NOW = [Y1 - 40, Y1] as const
 
 /* ----------------------------------------------------------------- layout */
 
-const PROF_TOP = 250
-const PROF_BOT = 372
+/** Profile sits below the title + KaTeX methodology block (~y 122–320). */
+const PROF_TOP = 348
+const PROF_BOT = 470
 const BAR_TOP = 452
 const BAR_BOT = 686
 const LABEL_A = BAR_BOT + 36
@@ -382,11 +383,14 @@ export default function Scene() {
           One hairline per year, {Y0}–{Y1}. Horizontal distance is not time — it is the
           adaptation interval each year left behind.
         </div>
-        <div style={{ marginTop: 14 }}>
+        <div style={{ marginTop: 12, fontSize: 14, letterSpacing: '0.08em', textTransform: 'uppercase', opacity: 0.45 }}>
+          Methodology (illustrative rate)
+        </div>
+        <div style={{ marginTop: 6 }}>
           <MathTex
             display
             tex={String.raw`r(y)=2^{(y-1950)/22}\,(1+1.6\,\sigma_{2010\to2024}(y))\qquad \Delta(y)=\dfrac{1}{r(y)}`}
-            style={{ fontSize: 22, color: rgba(INK, 0.78) }}
+            style={{ fontSize: 18, color: rgba(INK, 0.62) }}
           />
         </div>
       </div>

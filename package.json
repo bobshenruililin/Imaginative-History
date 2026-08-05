@@ -11,6 +11,9 @@
     "pages": "VITE_BASE=/Imaginative-History/ npm run build"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/noto-sans-sc": "^5.3.0",
+    "@fontsource/source-serif-4": "^5.3.0",
     "gsap": "^3.15.0",
     "katex": "^0.18.1",
     "react": "^19.2.8",

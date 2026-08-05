@@ -32,6 +32,7 @@ body,
   background: #0c0e0d;
   color: var(--ink);
   font-family: 'IBM Plex Sans', 'Noto Sans SC', system-ui, sans-serif;
+  /* Fonts self-hosted via @fontsource — no Google CDN */
   -webkit-font-smoothing: antialiased;
   cursor: none;
 }

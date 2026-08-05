@@ -15,6 +15,15 @@ export function Stage({ children }: { children: ReactNode }) {
       <div className="stage" ref={ref}>
         <div className="act-mark">
           Act {String(meta.act).padStart(2, '0')} · {meta.title}
+          {meta.subtitle ? (
+            <>
+              <br />
+              <span style={{ letterSpacing: '0.06em', textTransform: 'none', opacity: 0.75 }}>
+                {meta.subtitle}
+                {meta.zh ? <span className="sc"> · {meta.zh}</span> : null}
+              </span>
+            </>
+          ) : null}
         </div>
         <div className="venue">
           NEWDAY · Nansen Academy
