@@ -60,14 +60,17 @@ Design frame is **1920×1080**, letterboxed and scaled. Fonts are self-hosted (n
 1. The Subtraction — output ≠ capability  
 2. The Interval — rock beneath snow  
 3. Ratchet & Muscle — judgment has no external ratchet  
-4. The Proof That Walks — Napoleon’s theorem + vector certificate \(v=R_{60^\circ}u\)  
-5. Compression Chamber — exponential interval model \(r(y), \Delta(y)\)  
-6. The Ladder — apprenticeship + fluency trap  
-7. Unrehearsed — live experiment  
-8. Calibration Debt — \(D=\sum w_b[\bar C_b-\bar A_b]_+\)  
-9. Anastomosis — reticulum vs neuropil / 虚实  
-10. Build Trace — this deck submits to its own test  
-11. Keep the Seam — load test, three words, pact, Nansen 1887  
+4. The Proof That Walks — Napoleon’s theorem + vector certificate  
+5. Compression Chamber — adaptation interval collapses  
+6. The Ladder — apprenticeship hollowed  
+7. Two Classrooms — same model, opposite outcome (design is the variable)  
+8. Unrehearsed — live decision experiment  
+9. Calibration Debt — positive-part overconfidence  
+10. Anastomosis — reticulum vs neuropil / 虚实  
+11. Build Trace — this deck submits to its own test  
+12. Keep the Seam — load test, three words, pact  
+
+**5-minute speaker script:** [`docs/SPEAKER_SCRIPT.md`](docs/SPEAKER_SCRIPT.md)
 
 ## Stack
 

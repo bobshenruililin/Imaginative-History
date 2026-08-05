@@ -45,8 +45,16 @@ export const sceneMetas: SceneMeta[] = [
     zh: '学徒之梯',
   },
   {
-    id: 'unrehearsed',
+    id: 'classrooms',
     act: 7,
+    title: 'Two Classrooms',
+    subtitle: 'Same model. Opposite outcome. Design is the variable.',
+    zh: '两间教室',
+    holdHint: 'Hold Space — only unassisted scores were ever a measurement',
+  },
+  {
+    id: 'unrehearsed',
+    act: 8,
     title: 'Unrehearsed',
     subtitle: 'A live experiment on this room',
     zh: '未经排练',
@@ -54,14 +62,14 @@ export const sceneMetas: SceneMeta[] = [
   },
   {
     id: 'calibration-debt',
-    act: 8,
+    act: 9,
     title: 'Calibration Debt',
     subtitle: 'Same accuracy. Higher certainty. A control failure.',
     zh: '校准债务',
   },
   {
     id: 'anastomosis',
-    act: 9,
+    act: 10,
     title: 'Anastomosis',
     subtitle: 'Same AI amount. Only seams decide recoverability.',
     zh: '虚实 · 缝合',
@@ -69,7 +77,7 @@ export const sceneMetas: SceneMeta[] = [
   },
   {
     id: 'buildtrace',
-    act: 10,
+    act: 11,
     title: 'Build Trace',
     subtitle: 'This deck submits to its own test',
     zh: '构建轨迹',
@@ -77,7 +85,7 @@ export const sceneMetas: SceneMeta[] = [
   },
   {
     id: 'seal',
-    act: 11,
+    act: 12,
     title: 'Keep the Seam',
     subtitle: 'judgment · dømmekraft · 见识',
     zh: '守住缝隙',
