@@ -69,6 +69,7 @@ Design frame is **1920×1080**, letterboxed and scaled. Fonts are self-hosted (n
 10. Anastomosis — reticulum vs neuropil / 虚实  
 11. Build Trace — this deck submits to its own test  
 12. Keep the Seam — load test, three words, pact  
+13. The Denominator — Shanghai / Beijing / Shenzhen: size is not productivity (`n` cycles the denominator)  
 
 **5-minute speaker script:** [`docs/SPEAKER_SCRIPT.md`](docs/SPEAKER_SCRIPT.md)
 

@@ -26,7 +26,9 @@ Tone cue (OpenAI empowerment essay): seriousness without cynicism. Opportunity i
 | 12 | Seal | 44 | “Substitute or reinvest. Govern defaults. Protect difficulty. Rebuild the ladder. Seal what you stand behind. AI amplifies the formed and erodes the unformed.” | Hold **Space**; pause; invite dialogue |
 | | **Total** | **300** | | |
 
-**Keys:** `→` next · hold `Space` unplug · `F` fullscreen · `0` calibrate
+**Keys:** `→` next · hold `Space` unplug · `n` next denominator (Act 13) · `F` fullscreen · `0` calibrate
+
+Act 13 (*The Denominator*) is a geospatial coda, not part of the five-minute talk. After the seal, or via `#/denominator`.
 
 ---
 

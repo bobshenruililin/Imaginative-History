@@ -90,6 +90,14 @@ export const sceneMetas: SceneMeta[] = [
     subtitle: 'judgment · dømmekraft · 见识',
     zh: '守住缝隙',
   },
+  {
+    id: 'denominator',
+    act: 13,
+    title: 'The Denominator',
+    subtitle: 'Shanghai is larger. It is not drastically more productive.',
+    zh: '分母',
+    holdHint: 'n next denominator · Hold Space to strip the confounder',
+  },
 ]
 
 export const copy = {

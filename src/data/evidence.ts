@@ -64,6 +64,19 @@ export const evidence: EvidenceItem[] = [
       'US payroll data: ~13–16% relative decline in employment for 22–25s in most AI-exposed occupations since late 2022.',
     source: 'Brynjolfsson, Chandar & Chen, Stanford DEL 2025',
   },
+  {
+    id: 'cities-gdp',
+    claim:
+      '2024 GDP: Shanghai ¥5.39 tn, Beijing ¥4.98 tn (+8% vs BJ is scale, not a gulf), Shenzhen ¥3.68 tn.',
+    source: 'Municipal statistical communiqués, 2025',
+  },
+  {
+    id: 'cities-age',
+    claim:
+      'Under-60 share inverts city size (SZ 95%, BJ 80%, SH 77%). Under-60 headcount does not (SH 19.0 m, BJ 17.5 m, SZ 17.0 m).',
+    caveat: '2024 headcount × 2020 census age mix — latest complete structure.',
+    source: '7th National Population Census bulletins, 2021',
+  },
 ]
 
 export const lines = [
