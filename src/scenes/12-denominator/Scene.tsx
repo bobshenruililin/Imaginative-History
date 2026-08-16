@@ -262,7 +262,7 @@ function paint(g: CanvasRenderingContext2D, u: number, d: Drive, geo: Geo, t: nu
   const ranksA = ranksFrom(sharesA)
   const ranksB = ranksFrom(sharesB)
   const shares = METRICS.map((_, i) => lerp(sharesA[i]!, sharesB[i]!, ease))
-  const landAlpha = 0.07 + 0.03 * (1 - u)
+  const landAlpha = 0.04 + 0.02 * (1 - u)
 
   /* --- map plate ------------------------------------------------------- */
   g.save()
@@ -324,7 +324,7 @@ function paint(g: CanvasRenderingContext2D, u: number, d: Drive, geo: Geo, t: nu
     g.setLineDash([])
 
     g.beginPath()
-    g.fillStyle = rgba(INK, 0.04 + builtA * 0.08 + gdpAmt * 0.06)
+    g.fillStyle = rgba(INK, 0.1 + builtA * 0.16 + gdpAmt * 0.1)
     g.arc(city.x, city.y, Math.max(city.builtR, 6.5), 0, Math.PI * 2)
     g.fill()
     g.strokeStyle = rgba(INK, 0.45 + builtA * 0.35)
@@ -463,6 +463,14 @@ function drawRail(
     alpha: 0.4,
     weight: '500',
   })
+  if (mode === 2 || mode === 3) {
+    g.fillStyle = rgba(INK, 0.82)
+    g.fillRect(RAIL_X + 72, 164, 10, 8)
+    text(g, 'industry', RAIL_X + 88, 172, { size: 11, alpha: 0.4 })
+    g.fillStyle = rgba(GOLD, 0.72)
+    g.fillRect(RAIL_X + 148, 164, 10, 8)
+    text(g, 'services', RAIL_X + 164, 172, { size: 11, alpha: 0.4 })
+  }
   text(g, u >= 0.5 ? 'unplugged denominator' : label.label, RAIL_X, 204, {
     size: 22,
     serif: true,
@@ -507,7 +515,7 @@ function drawRail(
       const serW = bw * services * tertiaryFade
       g.fillStyle = rgba(INK, 0.82)
       g.fillRect(bx, by, indW, 18)
-      g.fillStyle = rgba(GOLD, 0.55 * tertiaryFade)
+      g.fillStyle = rgba(GOLD, 0.72 * tertiaryFade)
       g.fillRect(bx + indW, by, serW, 18)
     } else if (mode === 1 && u < 0.5) {
       const w0 = bw * (c.child / c.under60)
@@ -649,7 +657,7 @@ export default function Scene() {
           }}
         >
           <MathTex
-            tex={String.raw`Y=L\cdot\frac{Y}{L}\quad ${workers.toFixed(2)}\times ${prod.toFixed(2)}=${(workers * prod).toFixed(2)}`}
+            tex={String.raw`Y=L\cdot\frac{Y}{L}\quad ${workers.toFixed(3)}\times ${prod.toFixed(3)}=${(workers * prod).toFixed(3)}`}
             style={{ fontSize: 18, color: rgba(INK, 0.7) }}
           />
           <div style={{ marginTop: 6, fontSize: 13, letterSpacing: '0.04em' }}>

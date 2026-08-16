@@ -313,7 +313,7 @@ export const FINDINGS = [
   },
   {
     plugged:
-      'Y = L × (Y/L). Against Shenzhen, Shanghai’s 1.47× GDP is 1.16× workers × 1.27× output each. Against Beijing, Shanghai is larger and slightly less productive.',
+      'Y = L × (Y/L). Against Shenzhen, Shanghai’s 1.47× GDP is 1.16× workers × 1.26× output each. Against Beijing, Shanghai is larger and slightly less productive.',
     unplugged:
       'Strip the tertiary layer (finance, HQ, real estate). Industrial GDP: Shenzhen ¥1.39 tn, Shanghai ¥1.16 tn, Beijing ¥0.72 tn. The factory city was first all along.',
   },
