@@ -10,6 +10,7 @@ import Scene08 from './08-calibration/Scene'
 import Scene09 from './09-anastomosis/Scene'
 import Scene10 from './10-buildtrace/Scene'
 import Scene11 from './11-seal/Scene'
+import Scene12 from './12-denominator/Scene'
 import type { ComponentType } from 'react'
 
 export const scenes: ComponentType[] = [
@@ -25,6 +26,7 @@ export const scenes: ComponentType[] = [
   Scene09,
   Scene10,
   Scene11,
+  Scene12,
 ]
 
 export {
@@ -40,4 +42,5 @@ export {
   Scene09,
   Scene10,
   Scene11,
+  Scene12,
 }
